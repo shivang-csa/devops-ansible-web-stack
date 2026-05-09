@@ -1,0 +1,24 @@
+---
+- name: Configure Database Server
+  hosts: db
+  become: yes
+  gather_facts: no
+  tasks:
+    - name: Include database tasks
+      include_tasks: roles/db/tasks/main.yml
+
+- name: Configure Web Server
+  hosts: webservers
+  become: yes
+  gather_facts: no
+  tasks:
+    - name: Include web tasks
+      include_tasks: roles/web/tasks/main.yml
+
+- name: Configure Load Balancer
+  hosts: lb
+  become: yes
+  gather_facts: no
+  tasks:
+    - name: Include LB tasks
+      include_tasks: roles/common/tasks/main.yml

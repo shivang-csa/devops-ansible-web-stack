@@ -1,0 +1,13 @@
+---
+- name: Install MariaDB Server and Client
+  raw: sudo apt-get update && sudo apt-get install -y mariadb-server
+
+- name: Start and Enable MariaDB
+  raw: sudo systemctl enable --now mariadb
+
+- name: Create Database and User (Raw SQL)
+  raw: |
+    sudo mysql -e "CREATE DATABASE IF NOT EXISTS devops_db;"
+    sudo mysql -e "CREATE USER IF NOT EXISTS 'shiva_user'@'%' IDENTIFIED BY 'secure_password123';"
+    sudo mysql -e "GRANT ALL PRIVILEGES ON devops_db.* TO 'shiva_user'@'%';"
+    sudo mysql -e "FLUSH PRIVILEGES;"

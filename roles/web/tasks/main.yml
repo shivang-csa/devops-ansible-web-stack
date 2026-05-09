@@ -1,0 +1,10 @@
+---
+- name: Install Nginx
+  raw: sudo apt-get update && sudo apt-get install -y nginx
+
+- name: Start Nginx
+  raw: sudo systemctl enable --now nginx
+
+- name: Create a custom landing page
+  raw: |
+    echo "<h1>Welcome to Shiva's DevOps Project</h1><p>Web Server Node is Active</p>" | sudo tee /var/www/html/index.html
